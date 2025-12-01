@@ -5,10 +5,8 @@ services:
       dockerfile: MikataArm_ROS_open_manipulator_ROS_noetic_ros-base_profile.Dockerfile
     image: mikataarm_ros_open_manipulator_ros_noetic_ros_base_profile_image
     container_name: mikataarm_ros_open_manipulator_ros_noetic_ros_base_profile_container
-    # --- [Req 1] Enable All USB Devices ---
+    # --- [Req 1] Enable Privileged Mode (Access all devices) ---
     privileged: true
-    devices:
-    - /dev/bus/usb:/dev/bus/usb
     # --- [Req 2] Use Host Network ---
     network_mode: host
     # --- [Req 3] Enable GUI (X11) Forwarding ---
@@ -17,6 +15,8 @@ services:
     - QT_X11_NO_MITSHM=1
     volumes:
     - /tmp/.X11-unix:/tmp/.X11-unix
+      # Map all devices
+    - /dev:/dev
     # --- [Req 4] Start with Interactive Terminal (bash) ---
     tty: true
     stdin_open: true

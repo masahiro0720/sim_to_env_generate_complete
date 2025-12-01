@@ -2,13 +2,11 @@ services:
   module1:
     build:
       context: .
-      dockerfile: MikataArm_ROS_open_manipulator_ROS_noetic_ros-base_profile.Dockerfile
-    image: mikataarm_ros_open_manipulator_ros_noetic_ros_base_profile_image
-    container_name: mikataarm_ros_open_manipulator_ros_noetic_ros_base_profile_container
-    # --- [Req 1] Enable All USB Devices ---
+      dockerfile: crane_aruco_control_ROS_SIM_ROS_humble_ros-base_profile.Dockerfile
+    image: crane_aruco_control_ros_sim_ros_humble_ros_base_profile_image
+    container_name: crane_aruco_control_ros_sim_ros_humble_ros_base_profile_container
+    # --- [Req 1] Enable Privileged Mode (Access all devices) ---
     privileged: true
-    devices:
-    - /dev/bus/usb:/dev/bus/usb
     # --- [Req 2] Use Host Network ---
     network_mode: host
     # --- [Req 3] Enable GUI (X11) Forwarding ---
@@ -17,6 +15,33 @@ services:
     - QT_X11_NO_MITSHM=1
     volumes:
     - /tmp/.X11-unix:/tmp/.X11-unix
+      # Map all devices
+    - /dev:/dev
+    # --- [Req 4] Start with Interactive Terminal (bash) ---
+    tty: true
+    stdin_open: true
+    command:
+    - bash
+    # --- (Optional) Auto-Restart Policy ---
+    restart: unless-stopped
+  module2:
+    build:
+      context: .
+      dockerfile: crane_plus_aruco_ROS_SIM_ROS_humble_ros-base_profile.Dockerfile
+    image: crane_plus_aruco_ros_sim_ros_humble_ros_base_profile_image
+    container_name: crane_plus_aruco_ros_sim_ros_humble_ros_base_profile_container
+    # --- [Req 1] Enable Privileged Mode (Access all devices) ---
+    privileged: true
+    # --- [Req 2] Use Host Network ---
+    network_mode: host
+    # --- [Req 3] Enable GUI (X11) Forwarding ---
+    environment:
+    - DISPLAY=${DISPLAY}
+    - QT_X11_NO_MITSHM=1
+    volumes:
+    - /tmp/.X11-unix:/tmp/.X11-unix
+      # Map all devices
+    - /dev:/dev
     # --- [Req 4] Start with Interactive Terminal (bash) ---
     tty: true
     stdin_open: true
