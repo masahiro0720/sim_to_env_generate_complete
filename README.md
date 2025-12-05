@@ -41,10 +41,8 @@ ISO22166-202規格に準拠したロボットソフトウェア情報モデル�
     # (venv) が有効化されていることを確認
     
     # SIM_generator (GUI) の依存関係をインストール
-    (venv)$ pip install -r requirements.txt
-    
-    # generate_compose.py の依存関係をインストール
-    (venv)$ pip install pyyaml
+    pip install -r requirements.txt
+
     ```
     
     これでセットアップは完了です。
